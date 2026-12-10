@@ -1,7 +1,7 @@
 {
     "Group": "Riprod",
     "Name": "Waypointly",
-    "Version": "2.3.0",
+    "Version": "2.3.1",
     "Description": "Waypoints for Hytale",
     "Authors": [
         {
@@ -11,7 +11,7 @@
             "Name": "Boffmedia"
         }
     ],
-    "ServerVersion": ">=0.7.0 <0.8.0",
+    "ServerVersion": "^0.8.0",
     "Dependencies": {
         
     },

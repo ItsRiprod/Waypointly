@@ -131,10 +131,14 @@ public final class Waypoints {
         world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunkFromBlock(blockX, blockZ))
             .thenAcceptAsync(chunkRef -> {
                 if (!ref.isValid()) return;
+                if (chunkRef == null || !chunkRef.isValid()) return;
 
                 final var entityStore = ref.getStore();
                 final var heightCol = chunkRef.getStore().getComponent(chunkRef, HeightmapColumn.getComponentType());
-                final var position = new Vector3d(x, heightCol.getHeight(blockX, blockZ) + 2, z);
+                final var height = heightCol.getHeight(blockX, blockZ);
+                if (height == HeightmapColumn.NO_HEIGHT) return;
+
+                final var position = new Vector3d(x, height + 2, z);
                 final var headRotation = entityStore.getComponent(ref, HeadRotation.getComponentType());
                 final var rotation = headRotation != null ? headRotation.getRotation() : Rotation3f.ZERO;
 

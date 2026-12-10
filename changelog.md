@@ -1,4 +1,9 @@
 # Changelog
+## [2.3.1] Changes
+
+- Updated to Hytale Update 8
+- Warp no longer teleports to an unloaded or empty column
+
 ## [2.3.0] Changes
 
 - Added update 7 support
